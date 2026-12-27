@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "alg": "AES-256-GCM",
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "iterations": 200000,
+  "salt": "yl0BJb2jc0h00Rw4Yl/U0A=="
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Archives Familiales — Accès protégé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="archive.css?v=18" />
+  <style>
+    #vault-gate {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #f6f2ea;
+      color: #22201d;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .vault-card {
+      width: min(420px, 100%);
+      background: #fcfaf6;
+      border: 1px solid rgba(34, 32, 29, 0.2);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .vault-ico { font-size: 2.4rem; margin-bottom: 10px; }
+    .vault-card h1 { font-size: 1.55rem; margin-bottom: 8px; color: #22201d; }
+    .vault-card p { font-size: 0.86rem; color: #57524a; margin-bottom: 18px; line-height: 1.5; }
+    .vault-input {
+      width: 100%; padding: 13px 16px; border-radius: 12px;
+      border: 1px solid rgba(34, 32, 29, 0.2); background: #ede6d8; color: #22201d;
+      font-size: 1rem; margin-bottom: 12px; outline: none;
+    }
+    .vault-btn {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: none;
+      background: #22201d; color: #f6f2ea;
+      font-weight: 700; font-size: 0.96rem; cursor: pointer;
+    }
+    .vault-btn:disabled { opacity: 0.65; cursor: wait; }
+    .vault-err { color: #ef4444; font-size: 0.82rem; margin-top: 10px; min-height: 1.2em; font-weight: 600; }
+    .vault-note { margin-top: 14px; font-size: 0.72rem; color: #57524a; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div id="vault-gate">
+    <form class="vault-card" id="vault-form">
+      <div class="vault-ico">🔐</div>
+      <h1>Archives Familiales</h1>
+      <p>Accès privé réservé à la famille.<br>Saisis le mot de passe pour déchiffrer l'arbre, la carte et les documents originaux.</p>
+      <input class="vault-input" id="vault-pwd" type="password" placeholder="Mot de passe familial" autocomplete="current-password" required autofocus />
+      <button class="vault-btn" id="vault-submit" type="submit">Déverrouiller</button>
+      <div class="vault-err" id="vault-err"></div>
+      <div class="vault-note">Chiffrement AES-256-GCM local · Aucune donnée personnelle en clair</div>
+    </form>
+  </div>
+  <div id="vault-root"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="vault.js?v=18" data-vault-page="archive"></script>
+</body>
+</html>
